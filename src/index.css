@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+Pro:wght@400;600&family=Space+Grotesk:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Background: rgb(23,20,18) | Text: rgb(244,239,231) | Accent: rgb(139,94,60) */
+  --color-border: rgb(139 94 60 / 0.35);
+  --color-input: rgb(42 37 33);
+  --color-ring: rgb(139 94 60);
+  --color-background: rgb(23 20 18);
+  --color-foreground: rgb(244 239 231);
+  --color-primary: rgb(35 30 26);
+  --color-primary-foreground: rgb(244 239 231);
+  --color-secondary: rgb(50 43 38);
+  --color-secondary-foreground: rgb(244 239 231);
+  --color-tertiary: rgb(139 94 60);
+  --color-tertiary-foreground: rgb(244 239 231);
+  --color-neutral: rgb(244 239 231);
+  --color-neutral-foreground: rgb(23 20 18);
+  --color-muted: rgb(60 52 46);
+  --color-muted-foreground: rgb(180 165 148);
+  --color-success: hsl(152 48% 36%);
+  --color-warning: hsl(36 88% 52%);
+  --color-card: rgb(35 30 26);
+  --color-card-foreground: rgb(244 239 231);
+  --color-popover: rgb(35 30 26);
+  --color-popover-foreground: rgb(244 239 231);
+  --font-sans: "Space Grotesk", "DM Sans", sans-serif;
+  --font-serif: "Source Serif Pro", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --gradient-1: linear-gradient(
+    135deg,
+    rgb(23 20 18) 0%,
+    rgb(35 30 26) 45%,
+    rgb(60 45 32) 100%
+  );
+  --gradient-2: linear-gradient(
+    180deg,
+    rgb(244 239 231) 0%,
+    rgb(220 210 196) 100%
+  );
+  --button-border-gradient: linear-gradient(
+    135deg,
+    rgb(139 94 60 / 0.9),
+    rgb(100 68 42 / 0.9)
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply bg-background text-foreground scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply text-foreground tracking-tight;
+    line-height: 1.2;
+    font-weight: 500;
+  }
+
+  p,
+  span,
+  li,
+  label,
+  input,
+  textarea,
+  select,
+  button,
+  a,
+  div {
+    color: inherit;
+  }
+
+  p,
+  li,
+  label {
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  a,
+  button,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background transition-all duration-200 ease-in;
+  }
+
+  button {
+    @apply font-normal;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
